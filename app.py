@@ -227,10 +227,11 @@ def preprocess_image(pil_image: Image.Image, preprocessing: str = "divide255") -
 def center_crop(pil_image: Image.Image, ratio: float):
     img = pil_image.convert("RGB")
     w, h = img.size
-    side = max(32, int(min(w, h) * ratio))
-    left = (w - side) // 2
-    top = (h - side) // 2
-    box = (left, top, left + side, top + side)
+    cw = max(32, int(w * ratio))
+    ch = max(32, int(h * ratio))
+    left = (w - cw) // 2
+    top = (h - ch) // 2
+    box = (left, top, left + cw, top + ch)
     return img.crop(box), box
 
 
