@@ -35,11 +35,8 @@ ORGANIK   = pick("#1B7446", "#4ADE9A")
 ANORGANIK = pick("#1F57E0", "#8AAEFF")
 B3        = pick("#C0262D", "#FF8589")
 
-MODEL_PATHS = [
-    os.path.join("models", "best_model_final.h5"),
-    os.path.join("models", "best_model_final.keras"),
-]
-MODEL_ID = "1YhKKqkSLvK2LOiyB6B1En4yfy1GaFIJp"
+MODEL_PATH = os.path.join("models", "e3_best.keras")
+MODEL_ID = "1PcHd3yQTyujCfXrTAHCgDiao5jxv55v2"
 CLASS_INFO_PATH = os.path.join("models", "class_names.json")
 IMG_SIZE = (224, 224)
 
@@ -198,21 +195,15 @@ CUSTOM_CSS = f"""
 
 @st.cache_resource(show_spinner="⏳ Memuat model AI, harap tunggu...")
 def load_keras_model():
-    path = MODEL_PATHS[1]
-    if not os.path.exists(path):
-        os.makedirs("models", exist_ok=True)
-        try:
-            gdown.download(id=MODEL_ID, output=path + ".tmp", quiet=True)
-            os.replace(path + ".tmp", path)
-        except Exception as e:
-            st.warning(f"Gagal mengunduh model: {e}")
-    for path in MODEL_PATHS:
-        if os.path.exists(path):
-            try:
-                return tf.keras.models.load_model(path), path
-            except Exception:
-                continue
-    return None, None
+    try:
+        if not os.path.exists(MODEL_PATH):
+            os.makedirs("models", exist_ok=True)
+            gdown.download(id=MODEL_ID, output=MODEL_PATH + ".tmp", quiet=True)
+            os.replace(MODEL_PATH + ".tmp", MODEL_PATH)
+        return tf.keras.models.load_model(MODEL_PATH), MODEL_PATH
+    except Exception as e:
+        st.warning(f"Gagal memuat model: {e}")
+        return None, None
 
 
 @st.cache_resource
@@ -306,7 +297,7 @@ def show_model_missing():
             "1. Siapkan Kaggle API key di `~/.kaggle/kaggle.json`\n"
             "2. Install dependensi: `pip install -r requirements.txt`\n"
             "3. Jalankan `garbage_classification.ipynb` dari awal hingga akhir\n"
-            "4. Pastikan `models/best_model_final.h5` sudah terbentuk\n"
+            "4. Pastikan `models/e3_best.keras` sudah terbentuk\n"
             "5. Restart aplikasi ini: `streamlit run app.py`"
         )
 
