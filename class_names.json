@@ -1,0 +1,71 @@
+{
+  "class_names": [
+    "Anorganik",
+    "B3",
+    "Organik"
+  ],
+  "class_indices": {
+    "Anorganik": 0,
+    "B3": 1,
+    "Organik": 2
+  },
+  "best_model": "ResNet50",
+  "best_scenario": "F3",
+  "best_f1": 0.9938304140875763,
+  "preprocessing": "resnet",
+  "img_size": [
+    224,
+    224
+  ],
+  "num_classes": 3,
+  "all_results": [
+    {
+      "scenario": "F3",
+      "model": "ResNet50",
+      "accuracy": 0.9978494623655914,
+      "precision": 0.9969983459803636,
+      "recall": 0.9907320252390676,
+      "f1_macro": 0.9938304140875763
+    },
+    {
+      "scenario": "E3",
+      "model": "ResNet50",
+      "accuracy": 0.9978494623655914,
+      "precision": 0.9948468362024355,
+      "recall": 0.9928204773275197,
+      "f1_macro": 0.9938142545541663
+    },
+    {
+      "scenario": "F2",
+      "model": "MobileNetV2",
+      "accuracy": 0.9948387096774194,
+      "precision": 0.9875501768016335,
+      "recall": 0.9829394054746167,
+      "f1_macro": 0.9851634151900499
+    },
+    {
+      "scenario": "E2",
+      "model": "MobileNetV2",
+      "accuracy": 0.9948387096774194,
+      "precision": 0.9915343496038966,
+      "recall": 0.978857666885836,
+      "f1_macro": 0.9851238526347806
+    },
+    {
+      "scenario": "F1",
+      "model": "CNN",
+      "accuracy": 0.9298924731182796,
+      "precision": 0.8075373103380897,
+      "recall": 0.7787786506096365,
+      "f1_macro": 0.7923292760220769
+    },
+    {
+      "scenario": "E1",
+      "model": "CNN",
+      "accuracy": 0.9187096774193548,
+      "precision": 0.8102933325944602,
+      "recall": 0.6720853375782952,
+      "f1_macro": 0.7273488878019109
+    }
+  ]
+}
