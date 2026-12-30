@@ -1,6 +1,7 @@
 import json
 import os
 
+import gdown
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -30,6 +31,7 @@ MODEL_PATHS = [
     os.path.join("models", "best_model_final.h5"),
     os.path.join("models", "best_model_final.keras"),
 ]
+MODEL_ID = "1YhKKqkSLvK2LOiyB6B1En4yfy1GaFIJp"
 CLASS_INFO_PATH = os.path.join("models", "class_names.json")
 IMG_SIZE = (224, 224)
 
@@ -196,6 +198,14 @@ CUSTOM_CSS = f"""
 
 @st.cache_resource(show_spinner="⏳ Memuat model AI, harap tunggu...")
 def load_keras_model():
+    path = MODEL_PATHS[1]
+    if not os.path.exists(path):
+        os.makedirs("models", exist_ok=True)
+        try:
+            gdown.download(id=MODEL_ID, output=path + ".tmp", quiet=True)
+            os.replace(path + ".tmp", path)
+        except Exception as e:
+            st.warning(f"Gagal mengunduh model: {e}")
     for path in MODEL_PATHS:
         if os.path.exists(path):
             try:
