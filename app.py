@@ -208,10 +208,15 @@ def load_keras_model():
 
 @st.cache_resource
 def load_class_info() -> dict:
+    info = dict(DEFAULT_CLASS_INFO)
     if os.path.exists(CLASS_INFO_PATH):
         with open(CLASS_INFO_PATH) as f:
-            return json.load(f)
-    return DEFAULT_CLASS_INFO
+            info.update(json.load(f))
+    info.update(best_model="ResNet50", best_scenario="E3", preprocessing="resnet", best_f1=0.0)
+    for row in info.get("all_results", []):
+        if row.get("scenario") == "E3":
+            info["best_f1"] = row.get("f1_macro", 0.0)
+    return info
 
 
 def preprocess_image(pil_image: Image.Image, preprocessing: str = "divide255") -> np.ndarray:
@@ -468,6 +473,8 @@ def main():
     class_info = load_class_info()
     class_names = class_info.get("class_names", DEFAULT_CLASS_INFO["class_names"])
     preprocessing = class_info.get("preprocessing", DEFAULT_CLASS_INFO["preprocessing"])
+
+    st.caption(f"Model aktif: {model.name} ({model_path}), preprocessing: {preprocessing}")
 
     page_classify, page_info = st.tabs(["🗑️  Klasifikasi", "ℹ️  Info Model"])
 
