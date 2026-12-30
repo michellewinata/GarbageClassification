@@ -4,3 +4,4 @@ numpy<2.6
 pandas
 pillow
 matplotlib
+gdown
