@@ -28,6 +28,7 @@
 ### 3. ResNet50 (Transfer Learning)
 
 **Model:** https://drive.google.com/drive/u/1/folders/1lTYqCldT9icjkozRU7a9r8lPg4EKbypZ
+
 **Histories:** https://drive.google.com/drive/u/1/folders/1kX63UqOrGoctk7CUAg6En5I9H6HtfhD4
 
 ---
