@@ -16,16 +16,24 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-INK       = "#10283A"
-TEAL      = "#0E7C86"
-TEAL_DARK = "#0A4F5C"
-BG        = "#F1F7F6"
-SURFACE   = "#FFFFFF"
-BORDER    = "#D8E6E3"
-MUTED     = "#5B7080"
-ORGANIK   = "#2FA66A"
-ANORGANIK = "#2F6BFF"
-B3        = "#E5484D"
+IS_DARK = st.context.theme.type == "dark"
+
+
+def pick(light: str, dark: str) -> str:
+    return dark if IS_DARK else light
+
+
+INK       = pick("#10283A", "#EAF3F5")
+TEAL      = pick("#0E7C86", "#45C5CF")
+TEAL_DARK = pick("#0A4F5C", "#8FE3EA")
+BG        = pick("#F1F7F6", "#0E171D")
+SURFACE   = pick("#FFFFFF", "#17242C")
+BORDER    = pick("#D8E6E3", "#30444F")
+MUTED     = pick("#4C6170", "#A9BDC8")
+TAB_BG    = pick("#E4EFED", "#0A1116")
+ORGANIK   = pick("#1B7446", "#4ADE9A")
+ANORGANIK = pick("#1F57E0", "#8AAEFF")
+B3        = pick("#C0262D", "#FF8589")
 
 MODEL_PATHS = [
     os.path.join("models", "best_model_final.h5"),
@@ -87,7 +95,7 @@ CUSTOM_CSS = f"""
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
   }}
 
-  :root {{ color-scheme: light; }}
+  :root {{ color-scheme: {pick("light", "dark")}; }}
   section[data-testid="stSidebar"],
   div[data-testid="stSidebarCollapsedControl"],
   div[data-testid="collapsedControl"] {{ display: none !important; }}
@@ -96,33 +104,25 @@ CUSTOM_CSS = f"""
   .stApp {{ background: {BG}; color: {INK}; }}
   .block-container {{ padding-top: 2rem; max-width: 780px; }}
   .stApp p, .stApp li, .stApp label {{ color: {INK}; }}
+  .stApp [data-testid="stCaptionContainer"] p {{ color: {MUTED}; }}
 
   .main-header {{
     background:
       radial-gradient(circle at 88% 15%, rgba(47,166,106,.55) 0, transparent 38%),
-      linear-gradient(135deg, {TEAL_DARK} 0%, {TEAL} 100%);
-    padding: 2.2rem 2rem;
-    border-radius: 22px;
-    color: white;
-    margin-bottom: 1.6rem;
+      linear-gradient(135deg, #0A4F5C 0%, #0E7C86 100%);
+    padding: 2.2rem 2rem; border-radius: 22px; margin-bottom: 1.6rem;
     box-shadow: 0 10px 30px rgba(10,79,92,.25);
   }}
-  .main-header h1 {{
-    margin: 0; font-size: 2rem; font-weight: 800;
-    letter-spacing: -.8px; line-height: 1.15; color: white;
-  }}
-  .main-header p {{
-    margin: .6rem 0 0; font-size: 1rem; color: rgba(255,255,255,.85);
-    max-width: 30rem;
-  }}
+  .main-header h1 {{ margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -.8px; line-height: 1.15; }}
+  .main-header p {{ margin: .6rem 0 0; font-size: 1rem; max-width: 30rem; }}
+  .stApp .main-header h1, .stApp .main-header p, .stApp .main-header .chip {{ color: #FFFFFF !important; }}
   .chip-row {{ margin-top: 1.1rem; display: flex; gap: .5rem; flex-wrap: wrap; }}
   .chip {{
     background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
-    color: white; padding: .25rem .8rem; border-radius: 999px;
-    font-size: .82rem; font-weight: 600;
+    padding: .25rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 600;
   }}
 
-  .section-title {{
+  .stApp .section-title {{
     color: {INK}; font-weight: 800; font-size: 1.1rem;
     margin: 1.6rem 0 .7rem; letter-spacing: -.2px;
     display: flex; align-items: center; gap: .5rem;
@@ -137,13 +137,11 @@ CUSTOM_CSS = f"""
     border-radius: 18px; padding: 1.2rem 1.4rem;
     box-shadow: 0 6px 20px rgba(16,40,58,.06);
   }}
-  .result-badge {{
-    color: white; padding: .55rem 1.5rem; border-radius: 14px;
-    font-size: 1.3rem; font-weight: 800; display: inline-block;
-  }}
-  .badge-organik   {{ background: {ORGANIK};   }}
-  .badge-anorganik {{ background: {ANORGANIK}; }}
-  .badge-b3        {{ background: {B3};        }}
+  .result-badge {{ padding: .55rem 1.5rem; border-radius: 14px; font-size: 1.3rem; font-weight: 800; display: inline-block; }}
+  .stApp .result-badge {{ color: #FFFFFF; }}
+  .badge-organik   {{ background: #1B7446; }}
+  .badge-anorganik {{ background: #1F57E0; }}
+  .badge-b3        {{ background: #C0262D; }}
   .conf-label {{ color: {MUTED}; font-size: .82rem; font-weight: 600; margin-bottom: .2rem; }}
   .conf-value {{ font-size: 2.2rem; font-weight: 800; line-height: 1; letter-spacing: -1px; }}
 
@@ -151,31 +149,27 @@ CUSTOM_CSS = f"""
     background: linear-gradient(90deg, {TEAL}, {ORGANIK});
   }}
 
-  .guide-box {{
-    border-radius: 16px; padding: 1.1rem 1.3rem;
-    border: 1px solid {BORDER}; border-left-width: 6px;
-  }}
+  .guide-box {{ border-radius: 16px; padding: 1.1rem 1.3rem; border: 1px solid {BORDER}; border-left-width: 6px; }}
   .guide-box ul {{ margin: .6rem 0 0; padding-left: 1.2rem; }}
   .guide-box li {{ margin-bottom: .25rem; }}
   .cat-grid {{
     display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem; align-items: stretch;
   }}
-  .guide-organik   {{ background: #EDF8F2; border-color: #BFE5D0; border-left-color: {ORGANIK};   }}
-  .guide-anorganik {{ background: #EDF2FF; border-color: #C5D4FF; border-left-color: {ANORGANIK}; }}
-  .guide-b3        {{ background: #FEEFEF; border-color: #F7C6C8; border-left-color: {B3};        }}
+  .guide-organik   {{ background: {pick("#EDF8F2", "#12291F")}; border-left-color: {ORGANIK}; }}
+  .guide-anorganik {{ background: {pick("#EDF2FF", "#151F3A")}; border-left-color: {ANORGANIK}; }}
+  .guide-b3        {{ background: {pick("#FEEFEF", "#331A1D")}; border-left-color: {B3}; }}
 
-  div.stTabs [data-baseweb="tab-list"] {{
-    gap: 6px; background: #E4EFED; padding: 5px; border-radius: 14px;
+  div.stTabs [data-baseweb="tab-list"], div.stTabs [role="tablist"] {{
+    gap: 6px; background: {TAB_BG}; padding: 5px; border-radius: 14px;
   }}
-  div.stTabs [data-baseweb="tab"] {{
+  div.stTabs [role="tab"] {{
     border-radius: 10px; background: transparent;
-    font-weight: 700; color: {MUTED}; padding: .5rem 1.1rem; height: auto;
+    font-weight: 700; padding: .5rem 1.1rem; height: auto;
   }}
-  div.stTabs [aria-selected="true"] {{
-    background: {SURFACE}; color: {TEAL_DARK};
-    box-shadow: 0 2px 8px rgba(16,40,58,.10);
-  }}
+  .stApp div.stTabs [role="tab"] p {{ color: {MUTED}; }}
+  div.stTabs [role="tab"][aria-selected="true"] {{ background: {SURFACE}; box-shadow: 0 2px 8px rgba(16,40,58,.10); }}
+  .stApp div.stTabs [role="tab"][aria-selected="true"] p {{ color: {TEAL_DARK}; }}
   div.stTabs [data-baseweb="tab-highlight"],
   div.stTabs [data-baseweb="tab-border"] {{ display: none; }}
 
@@ -190,6 +184,12 @@ CUSTOM_CSS = f"""
   section[data-testid="stFileUploaderDropzone"] {{
     background: {SURFACE}; border: 2px dashed {TEAL}; border-radius: 16px;
   }}
+  section[data-testid="stFileUploaderDropzone"] :is(span, small) {{ color: {INK}; }}
+  section[data-testid="stFileUploaderDropzone"] button,
+  div[data-testid="stCameraInput"] button {{
+    background: {SURFACE}; color: {INK}; border: 1px solid {BORDER};
+  }}
+  .stApp :is([data-testid="stFileUploaderDropzone"], [data-testid="stCameraInput"]) button :is(p, span) {{ color: {INK}; }}
   div[data-testid="stCameraInput"] {{ border-radius: 16px; overflow: hidden; }}
   div[data-testid="stImage"] img {{ border-radius: 14px; }}
 </style>
