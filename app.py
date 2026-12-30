@@ -45,10 +45,10 @@ IMG_SIZE = (224, 224)
 
 DEFAULT_CLASS_INFO = {
     "class_names": ["Anorganik", "B3", "Organik"],
-    "best_model": "CNN",
-    "best_scenario": "N/A",
+    "best_model": "ResNet50",
+    "best_scenario": "E3",
     "best_f1": 0.0,
-    "preprocessing": "divide255",
+    "preprocessing": "resnet",
 }
 
 CATEGORIES = {
